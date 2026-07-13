@@ -435,7 +435,7 @@ static inline Mat3 mat3Transpose(const Mat3 &R) {
 #endif
 
 // Reachability sweep results (worst-case max rotation magnitude vs z) for z in [-22, +25] mm, step 1mm.
-// Generated from `rot_boundary_z_sweep.npz` (n_dirs=300, tol=0.25deg).
+// Generated from `results/rot_boundary_z_sweep.npz` (n_dirs=300, tol=0.25deg).
 static const float ROT_SAT_WORST_DEG[48] = {
   0.000000f, 0.468750f, 0.937500f, 1.406250f, 1.875000f, 2.343750f, 2.812500f, 3.281250f,
   3.750000f, 4.218750f, 4.687500f, 5.156250f, 5.390625f, 5.859375f, 6.328125f, 6.796875f,

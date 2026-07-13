@@ -1,10 +1,15 @@
 import argparse
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Dict, Tuple, Optional, List
 
 import numpy as np
 
 import coordinate_generator as cg
+
+# Rotation-boundary sweep data lives in results/ at the repo root, anchored to
+# this file's location so it resolves regardless of the current working dir.
+_DEFAULT_NPZ = str(Path(__file__).resolve().parents[1] / "results" / "rot_boundary_z_sweep.npz")
 
 
 @dataclass(frozen=True)
@@ -356,7 +361,7 @@ def rotation_boundary_for_z_sweep(
     }
 
 
-def load_rotation_boundary_npz(npz_path: str = "rot_boundary_z_sweep.npz") -> Dict[str, np.ndarray]:
+def load_rotation_boundary_npz(npz_path: str = _DEFAULT_NPZ) -> Dict[str, np.ndarray]:
     """
     Load `.npz` produced by `rotation_boundary_for_z_sweep()`.
     Returns a plain dict with numpy arrays.

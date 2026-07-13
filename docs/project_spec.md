@@ -1,4 +1,7 @@
-# Stewart Platform: Physical HILS Testbed (KSAS Spring Conference)
+# Project Spec — Stewart Platform Physical HILS (KSAS Spring Conference)
+
+> This is the detailed system specification. For a project overview and quickstart, see the
+> [top-level README](../README.md).
 
 ## 0) Publication Target
 This project is being developed for **presentation at the KSAS (Korean Society for Aeronautical & Space Sciences) Spring Conference (춘계 항공우주학회)**. The build and experiments are scoped to produce a conference-grade demo + quantitative results (tracking error, latency, limitations).
@@ -29,7 +32,7 @@ This system differentiates itself by having **an actual flight controller and IM
 - Provides attitude/motion signals and accepts control inputs
 
 ### 2.2 Host interface layer (Python baseline + optional Simulink model)
-**Baseline (used for current datasets):** `hils_host.py` (single-process Python host) integrates:
+**Baseline (used for current datasets):** `host/hils_host.py` (single-process Python host) integrates:
 - X-Plane UDP interface (state receive + control injection)
 - Stewart MCU serial interface (pose command + ACK/status)
 - PX4 MAVLink interface (ATTITUDE stream for physical IMU/estimator)
@@ -49,14 +52,14 @@ This system differentiates itself by having **an actual flight controller and IM
 
 **Control-structure note (important):**
 - In the current baseline, PX4 is used primarily as a **physical IMU/estimator** (ATTITUDE feedback).
-- **Control injection into X-Plane is performed by a custom host-side PID** (see `hils_host.py`), not by PX4’s onboard attitude controller.
+- **Control injection into X-Plane is performed by a custom host-side PID** (see `host/hils_host.py`), not by PX4’s onboard attitude controller.
 
 ---
 
 ## 3) Interfaces and Protocols (explicit)
 | Link | Physical | Protocol | Notes |
 |---|---|---|---|
-| X-Plane ↔ Host (`hils_host.py`) | Ethernet/loopback | **UDP** | X-Plane state out + control in |
+| X-Plane ↔ Host (`host/hils_host.py`) | Ethernet/loopback | **UDP** | X-Plane state out + control in |
 | Host ↔ Stewart MCU | USB | **USB serial** | pose command + ACK/status |
 | PX4 (Pix32 v6) ↔ Host | USB | **MAVLink over USB serial** | attitude estimate (ATTITUDE) + (optional) status |
 
@@ -84,7 +87,7 @@ In **X-Plane → Settings → Network → UDP ports**:
 - **record** = `int32 index` + `8 * float32` (36 bytes)
 - `-999.0` means “no command / ignore” for that field.
 
-**Host → X-Plane control injection** (what broke vs Simulink until fixed):
+**Host → X-Plane control injection** (must match X-Plane's expected header byte-for-byte):
 - Header must be **`DATA0`** (ASCII `'0'` = byte **48**), not `DATA\\0`.
 - The packet is:
   - `b"DATA0"` (5 bytes) +
@@ -165,7 +168,7 @@ The KSAS paper/presentation must include:
 - **Controls**: no joystick, no autopilot
 - **UDP output rate**: 50 packets/sec
 - **Video**: 3 side-by-side recordings captured (X-Plane + platform)
-- **Best run (for figures)**: `logs/run-20260208-210808 #8/`
+- **Best run (for figures)**: the cleanest of the trim-transition repeats, identified from the per-run `integrity.json` summaries
 
 #### 6.1.1 Test protocol (field checklist)
 This project’s baseline “trim transition” dataset is intended to be repeatable enough for conference figures, even if the X-Plane reset is manual.
@@ -180,7 +183,7 @@ This project’s baseline “trim transition” dataset is intended to be repeat
   - Start the host:
 
 ```bash
-python hils_host.py --scenario trim-transition --scenario-warmup-s 10 --scenario-hold-s 10 --scenario-step-pitch-deg 5
+python host/hils_host.py --scenario trim-transition --scenario-warmup-s 10 --scenario-hold-s 10 --scenario-step-pitch-deg 5
 ```
 
   - Unpause the sim.
@@ -192,7 +195,7 @@ python hils_host.py --scenario trim-transition --scenario-warmup-s 10 --scenario
 If you want the host to manage repeat folders in a single session, use `--scenario-repeats` and optionally wait for manual X-Plane reset between repeats:
 
 ```bash
-python hils_host.py --scenario trim-transition --scenario-warmup-s 10 --scenario-hold-s 10 --scenario-step-pitch-deg 5 --scenario-repeats 5 --repeat-wait-enter
+python host/hils_host.py --scenario trim-transition --scenario-warmup-s 10 --scenario-hold-s 10 --scenario-step-pitch-deg 5 --scenario-repeats 5 --repeat-wait-enter
 ```
 
 - **Expected outputs (per run folder under `logs/run-*/`)**
@@ -251,12 +254,12 @@ The canonical TODO list (with priorities + completion status) is maintained in `
 
 ---
 
-## Tracking error tester (PX4 + Stewart, yaw-zeroed)
+### 8.1) Tracking error tester (PX4 + Stewart, yaw-zeroed)
 
-If you want to test for Euler coupling (e.g. “pitch doesn’t look like pitch when yaw is high”), use:
+To test for Euler coupling (e.g. “pitch doesn’t look like pitch when yaw is high”), use:
 
 ```bash
-python tracking_error_tester.py --stewart-com COM13 --px4-com COM9
+python host/tracking_error_tester.py --stewart-com COM13 --px4-com COM9
 ```
 
 What it does:
@@ -265,14 +268,11 @@ What it does:
 - Commands roll/pitch steps at multiple yaw angles
 - Writes `summary.csv` + raw samples under `logs/run-*/`
 
-### 8.5 Rotation-axis offset (MEDIUM)
-- implement configurable rotation center offset in kinematic mapping
-- document calibration procedure
-
-### 8.6 Saturation/status flags (LOW)
-- command clamp/near-limit flag
-- watchdog timeout flag
-- log into dataset
+### 8.2) Additional future work (also tracked in `ToDo.md`)
+- **Rotation-axis offset (MEDIUM):** configurable rotation-center offset in the kinematic
+  mapping + documented calibration procedure.
+- **Saturation/status flags (LOW):** command clamp / near-limit flag, watchdog timeout
+  flag, logged into the dataset.
 
 ---
 
@@ -291,8 +291,3 @@ What it does:
    - angles + angular rates plots
    - tracking error + latency plots + limitations discussion
 4. Platform range documented; saturation behavior shown
-
-# narrative
-Claim 1 (integration): “We built a physically closed-loop HILS where simulator dynamics drive real motion, a real FC/IMU responds, and its outputs affect the simulator again.”
-Claim 2 (fidelity): “Within the platform’s feasible workspace, the physical motion tracks the simulator command with quantifiable error, and we can explain the error by latency, saturation, and actuator limits.”
-Claim 3 (usefulness): “This testbed is useful for (i) pre-flight validation, (ii) education/demo, and (iii) extending to other aerospace vehicles (space/reentry) because the loop structure + evaluation method generalize.”

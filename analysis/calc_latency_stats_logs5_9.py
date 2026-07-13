@@ -31,7 +31,7 @@ import sys
 
 import numpy as np
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]  # repo root (this file lives in analysis/)
 sys.path.insert(0, str(ROOT))
 
 from paper.Fig_Gen import BASELINE_RUN_DIRS, SKIP_FIRST_S, load_run
