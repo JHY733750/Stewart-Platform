@@ -111,7 +111,7 @@ This matches the Simulink Byte Pack stream:
 ---
 
 ## 4.1 Reproducibility / versions (dataset provenance)
-To reproduce the results, please check out commit `262e597a63629fcf9f6c7086b83b0cd0f9d52f7d`—this is the exact code version used to generate all reported figures and metrics.
+To reproduce the results, please check out commit `b5364fa37fcd278634eba88721aa8ea819bfcfbd`—this is the exact code version used to generate all reported figures and metrics.
 
 ## 4.2 Python environment
 - **Python**: 3.8.3 (Windows; `C:\\Python38\\python.exe`)

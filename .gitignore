@@ -39,3 +39,9 @@ ref/
 *.mp4
 ~$*.pptx
 *.pptx
+
+# --- Removed from the public tree (kept locally) ---
+Archive/
+paper/fig/Archive/
+paper/fig/legacy/
+presentation/fig/KakaoTalk_Photo_*
