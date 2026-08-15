@@ -4,7 +4,6 @@
 slprj
 __pycache__
 logs/
-~$*.pptx
 .specstory
 .vscode
 
@@ -19,6 +18,26 @@ doc/Prof_feedback*.md
 doc/chat_log_*.md
 doc/chat_notes_*.md
 doc/cursor_*.md
+doc/screenplay*.md
+doc/*계획서*.md
+
+# --- Pre-publication drafts / manuscripts / speaking material ---
+paper/Paper_draft.md
+paper/reference_candidates_ranked.md
+paper/*.hwp
+paper/*.docx
+paper/*.pdf
+presentation/Conference_presentation_script.md
+presentation/*계획서*.md
+presentation/*게획서*.md
+presentation/*프로그램*.pdf
 
 # --- Third-party reference material (redistribution/copyright) ---
 ref/
+
+# --- Large media / generated decks (kept out of git history) ---
+*.mp4
+~$*.pptx
+presentation/KSAS_Spring2026_Presentation.pptx
+presentation/KSAS_Spring2026_Presentation.cp.pptx
+# note: presentation/template.pptx IS tracked (input to generate_presentation.py)

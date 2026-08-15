@@ -522,7 +522,7 @@ def saturate_rotation_magnitude_arduino_rpy(
 def _default_horn_len_mm(bottom: np.ndarray, horn_0deg: np.ndarray) -> float:
     """
     Infer the current horn *perpendicular* length (the rotating radius) from servo 1 (index 0).
-    This matches the "hornLength" concept in `ref/coordinates.md`.
+    This matches the "hornLength" concept in `docs/coordinates.md`.
     """
     i = 0
     axis = cg.get_servo_axis(i)

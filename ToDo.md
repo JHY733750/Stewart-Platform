@@ -51,7 +51,7 @@ Priorities:
   - [X] Fig. 3: pitch tracking error time series (kept as a separate figure rather than appended to Fig. 2)
   - [ ] Latency breakdown figure: only latency time-series/distribution figures exist (`Fig5a`, `Fig5b`); no per-layer breakdown figure found
   - [ ] Table 1: update rates + interfaces (UDP/USB serial/MAVLink) + payload formats as a dedicated table
-  - [ ] Figure source data in repo: `paper/fig/FigGen_manifest.json` points to `<external drive>/...`, and `logs/` is absent in this checkout
+  - [ ] Figure source data in repo: the figure-provenance manifest is generated locally (not tracked) and points at run folders on an external drive; `logs/` is absent in this checkout
 - [ ] **Define the “result narrative” in 3 claims (one paragraph)**
   - [ ] Physical closed-loop HILS is achieved (sim → motion → IMU/FC → sim)
   - [ ] Tracking fidelity is quantified (error stats) within feasible envelope

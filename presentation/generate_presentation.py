@@ -1,4 +1,10 @@
-"""Generate KSAS Spring 2026 conference PowerPoint from the blue Canva template."""
+"""Generate KSAS Spring 2026 conference PowerPoint from the blue Canva template.
+
+Note: this script is published for reference. Some of its inputs are intentionally
+not tracked in the public repository -- the speaking script
+(`Conference_presentation_script.md`), the demo video (`fig/Demo_0324_vid.mp4`), and
+the generated deck itself. Supply your own equivalents to run it.
+"""
 
 import os
 import re

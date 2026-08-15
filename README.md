@@ -90,7 +90,7 @@ python host/tracking_error_tester.py --stewart-com COM13 --px4-com COM9
 ## Reproducing the reported results
 
 All reported figures and metrics were generated at commit
-`49247330b62a792a53e6f2d933b44067f9b338b4`. Check that out to reproduce them exactly.
+`262e597a63629fcf9f6c7086b83b0cd0f9d52f7d`. Check that out to reproduce them exactly.
 
 ## Documentation
 
