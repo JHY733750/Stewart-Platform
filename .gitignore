@@ -38,6 +38,4 @@ ref/
 # --- Large media / generated decks (kept out of git history) ---
 *.mp4
 ~$*.pptx
-presentation/KSAS_Spring2026_Presentation.pptx
-presentation/KSAS_Spring2026_Presentation.cp.pptx
-# note: presentation/template.pptx IS tracked (input to generate_presentation.py)
+*.pptx

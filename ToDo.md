@@ -64,7 +64,7 @@ Priorities:
 
 ### P0.5 — Presentation revision per PI feedback (2026-03-20)
 
-See `doc/Prof_feedback_2026-03-20_presentation.md` for full text.
+(Source feedback notes are kept locally and not published.)
 
 - [ ] **Decide framing direction** (PI says either is fine — pick whichever is easier to discuss with audience)
 - [ ] **Storytelling focus: move detail into reference tables**

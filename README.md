@@ -47,7 +47,7 @@ physically reproduced. This *complements*, rather than replaces, conventional HI
 | `firmware/main/` | ESP32 Stewart-platform firmware (`main.ino`, `geometry.h`) — inverse kinematics + servo PWM |
 | `firmware/arduinoReceive/` | Serial-receive sketch + notes |
 | `host/` | Python host: `hils_host.py` (the integrated single-process host), `postprocess_run.py`, `tracking_error_tester.py`, `Pixhawk_Interface.py` |
-| `analysis/` | Geometry/reachability tools: `actuation_range.py`, `plot_rot_boundary_interactive.py`, `coordinate_generator.py` |
+| `analysis/` | Geometry/reachability + latency tools: `actuation_range.py`, `plot_rot_boundary_interactive.py`, `coordinate_generator.py`, `calc_latency_stats_logs5_9.py` |
 | `matlab/` | Optional Simulink integration path (`XplaneControlInterface.slx`) |
 | `results/` | Tracked input data: rotation-boundary sweep (`.npz`) + LUT (`.csv`) |
 | `docs/` | Full spec (`project_spec.md`), geometry (`coordinates.md`), accuracy notes |
